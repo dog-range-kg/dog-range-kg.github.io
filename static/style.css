@@ -1,0 +1,121 @@
+/* Цвета — как у аватарки: красный круг, тёмно-коричневые линии, шерсть */
+:root {
+  --krasnyy: #D84033;
+  --krasnyy-temnee: #B9342A;
+  --temnyy: #2B160D;
+  --sherst: #F2CB83;
+  --fon: #FFFBF4;
+  --fon-tsvet: #FBEFD9;
+  --seryy: #6E5A4E;
+  --wa: #1F9D55;
+  /* три размера текста: крупный — заголовки разделов, средний — названия и цены, обычный — всё остальное */
+  --krupnyy: clamp(1.9rem, 4.5vw, 2.6rem);
+  --sredniy: 1.25rem;
+  --obychnyy: 1rem;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; font-size: 17px; }
+body {
+  margin: 0;
+  background: var(--fon);
+  color: var(--temnyy);
+  font: 1rem/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+h1, h2, h3 { line-height: 1.15; margin: 0 0 .5em; }
+h1 { font-size: var(--krupnyy); }
+h2 { font-size: var(--krupnyy); }
+h3 { font-size: var(--sredniy); }
+a { color: var(--krasnyy-temnee); }
+
+.ramka { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+.ramka--uzkaya { max-width: 560px; }
+
+.shapka { position: sticky; top: 0; z-index: 5; background: rgba(255, 251, 244, .94);
+  border-bottom: 1px solid #EFE2CC; backdrop-filter: blur(6px); }
+.shapka__ryad { display: flex; align-items: center; justify-content: space-between; height: 58px; }
+.logo { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: var(--sredniy); color: var(--temnyy); text-decoration: none; }
+.logo img { display: block; }
+.menyu a { color: var(--temnyy); text-decoration: none; margin-left: 18px; font-size: var(--obychnyy); }
+.menyu a:hover { color: var(--krasnyy); }
+
+.glavnyy { padding: 72px 0 64px; background: var(--fon); }
+
+/* Пятна — мягкие круги цвета шерсти по краям разделов, чтобы страница не была пустым листом */
+.glavnyy, .razdel { position: relative; overflow: hidden; }
+.glavnyy > .ramka, .razdel > .ramka { position: relative; z-index: 1; }
+.glavnyy::before, #uslugi::before, #kak::before, #progulka::before, #foto::before {
+  content: ""; position: absolute; border-radius: 50%; pointer-events: none; }
+.glavnyy::before { width: 300px; height: 300px; right: -90px; top: -110px; background: var(--sherst); }
+#uslugi::before { width: 220px; height: 220px; left: -120px; bottom: 40px; background: var(--fon-tsvet); }
+#kak::before { width: 200px; height: 200px; right: -80px; bottom: -70px; background: var(--sherst); opacity: .7; }
+#progulka::before { width: 160px; height: 160px; left: -70px; top: 30px; background: var(--sherst); opacity: .5; }
+#foto::before { width: 240px; height: 240px; right: -110px; top: -60px; background: #F5DDB0; }
+.glavnyy h1 { max-width: 12em; }
+.metka { color: var(--krasnyy); font-weight: 700; text-transform: uppercase; letter-spacing: .06em;
+  font-size: var(--obychnyy); margin: 0 0 12px; }
+.podzag { font-size: var(--sredniy); color: var(--seryy); max-width: 34em; }
+.knopki { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.knopka { display: inline-block; padding: 14px 24px; border: 0; border-radius: 999px; cursor: pointer;
+  background: var(--krasnyy); color: #fff; font: inherit; font-weight: 700; text-decoration: none; }
+.knopka:hover { background: var(--krasnyy-temnee); }
+.knopka--wa { background: var(--wa); }
+.knopka--wa:hover { background: #17824A; }
+
+.razdel { padding: 64px 0; }
+.razdel--tsvet { background: var(--fon-tsvet); }
+
+.kartochki { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 18px; }
+.kartochka { background: #fff; border: 1px solid #EFE2CC; border-radius: 18px; padding: 24px; }
+.kartochka p { margin: 0 0 .6em; }
+.tsena { font-size: var(--sredniy); font-weight: 800; color: var(--krasnyy); }
+.tsena span { font-size: var(--obychnyy); font-weight: 600; color: var(--seryy); }
+.keys { margin-top: 14px; border-left: 3px solid #E6D3B3; padding: 2px 0 2px 14px; font-size: var(--obychnyy); color: var(--seryy); }
+.keys b { color: var(--temnyy); font-weight: 600; }
+.keys__metka { margin: 0 0 2px; }
+.keys p { margin: 0 0 .3em; }
+.melko { font-size: var(--obychnyy); color: var(--seryy); }
+
+.shagi { counter-reset: shag; list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; max-width: 760px; }
+.shagi li { counter-increment: shag; position: relative; padding: 16px 18px 16px 64px; background: #fff; border-radius: 16px; }
+.shagi li::before { content: counter(shag); position: absolute; left: 18px; top: 15px; width: 30px; height: 30px;
+  border-radius: 50%; background: var(--krasnyy); color: #fff; font-weight: 700; display: grid; place-items: center; }
+
+.spisok { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.spisok li { background: #fff; border-radius: 14px; padding: 14px 16px 14px 44px; position: relative; }
+.spisok li::before { content: ""; position: absolute; left: 18px; top: 22px; width: 10px; height: 10px;
+  border-radius: 50%; background: var(--krasnyy); }
+
+.foto { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.foto img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 14px; }
+
+.forma { display: grid; gap: 14px; margin-top: 18px; }
+.forma label { display: grid; gap: 6px; font-weight: 600; font-size: var(--obychnyy); }
+.forma input, .forma select, .forma textarea { font: inherit; font-weight: 400; padding: 12px 14px; width: 100%;
+  border: 1px solid #DCC9AA; border-radius: 12px; background: #fff; color: var(--temnyy); }
+.forma input:focus, .forma select:focus, .forma textarea:focus { outline: 2px solid var(--krasnyy); border-color: transparent; }
+.forma .knopka { justify-self: start; margin-top: 6px; }
+.skryto { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.oshibka { background: #FDE3E0; border-left: 4px solid var(--krasnyy); padding: 12px 14px; border-radius: 8px; }
+.spasibo { background: #fff; border-left: 4px solid var(--wa); padding: 16px 18px; border-radius: 12px; }
+.spasibo p { margin: 0 0 .3em; }
+.ili { margin-top: 18px; color: var(--seryy); }
+
+/* Плавающие кнопки WhatsApp и Instagram — всегда в правом нижнем углу */
+.plavayushchie { position: fixed; right: 16px; bottom: 16px; z-index: 10; display: flex; flex-direction: column; gap: 12px; }
+.plav { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center;
+  box-shadow: 0 4px 14px rgba(43, 22, 13, .25); transition: transform .15s; }
+.plav:hover { transform: scale(1.07); }
+.plav--wa { background: #25D366; }
+.plav--ig { background: radial-gradient(circle at 30% 107%, #FDD663 0%, #F56040 45%, #C13584 70%, #5851DB 100%); }
+
+.podval { padding: 28px 0 100px; color: var(--seryy); font-size: var(--obychnyy); }
+
+@media (max-width: 560px) {
+  .menyu a:not(:last-child) { display: none; }
+  .glavnyy { padding: 48px 0 44px; background: var(--fon); }
+  .glavnyy::before { width: 170px; height: 170px; right: -70px; top: -70px; }
+  .knopka { width: 100%; text-align: center; }
+  .forma .knopka { justify-self: stretch; }
+}
